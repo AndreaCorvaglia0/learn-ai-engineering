@@ -13,6 +13,7 @@
 - `notes/`: concetti rielaborati con parole mie (una nota nasce solo quando ho capito qualcosa)
 - `demos/`: notebook piccoli, un concetto ciascuno, scritti da me
 - `projects/`: progetti personali più grandi (qui gli agenti vanno bene)
+- `docs/`: configurazione del sito di studio (Sphinx); istruzioni in `docs/README.md`
 
 ## Regole
 - OneNote = brutta copia a mano · repo = quello che ho capito

@@ -1,0 +1,74 @@
+# Mappa degli argomenti. Non è un percorso a tappe: gli argomenti sono paralleli.
+#
+# - id:          breve, senza spazi; è quello che metti nei contenuti
+# - nome:        come compare nel sito
+# - descrizione: una riga, cosa copre l'argomento
+# - collegati:   altri argomenti a cui è legato (l'arco nel grafo non ha verso)
+#
+# Per agganciare un contenuto a uno o più argomenti:
+# - nota .md, in cima al file:
+#       ---
+#       argomenti: [vit, dino]
+#       ---
+# - notebook .ipynb, nei metadati del notebook (in Jupyter: Edit > Notebook metadata):
+#       "argomenti": ["dicom", "linear-probing"]
+#
+# Gli argomenti senza contenuti compaiono lo stesso: mostrano cosa manca.
+
+- id: pytorch
+  nome: PyTorch
+  descrizione: tensori, autograd, Dataset/DataLoader, nn.Module, training loop
+
+- id: dicom
+  nome: DICOM
+  descrizione: formato e metadati delle immagini cliniche, dai pixel ai valori fisici
+  collegati: [nifti, mri-ct]
+
+- id: nifti
+  nome: NIfTI
+  descrizione: volumi 3D, orientamento e spacing, conversione da DICOM
+  collegati: [mri-ct]
+
+- id: monai
+  nome: MONAI
+  descrizione: trasformazioni, dataset e reti per l'imaging medico su PyTorch
+  collegati: [pytorch, dicom, nifti, segmentazione]
+
+- id: mri-ct
+  nome: MRI vs CT
+  descrizione: fisica dell'acquisizione, intensità e normalizzazione nelle due modalità
+
+- id: vit
+  nome: Vision Transformer
+  descrizione: patch, token, CLS, attenzione
+  collegati: [pytorch]
+
+- id: dino
+  nome: DINO / DINOv2
+  descrizione: pre-addestramento self-supervised student-teacher
+  collegati: [vit, backbone]
+
+- id: backbone
+  nome: Modelli pre-addestrati e backbone
+  descrizione: scegliere, caricare e congelare un encoder; model card e preprocessing
+  collegati: [vit, pytorch]
+
+- id: linear-probing
+  nome: Linear probing
+  descrizione: probe lineare e testa MLP su embedding congelati
+  collegati: [backbone, pytorch]
+
+- id: fusion
+  nome: Fusion
+  descrizione: combinare embedding di immagini e dati clinici tabellari
+  collegati: [linear-probing, radiomics]
+
+- id: segmentazione
+  nome: Segmentazione
+  descrizione: maschere, U-Net e simili, metriche (Dice)
+  collegati: [backbone, pytorch]
+
+- id: radiomics
+  nome: ROI, radiomics ed embedding
+  descrizione: feature da una regione d'interesse, radiomiche classiche o da embedding
+  collegati: [segmentazione, linear-probing]
