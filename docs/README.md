@@ -17,6 +17,13 @@ poi apri `_build/html/docs/index.html`. Il grafo carica `vis-network` da unpkg, 
 I notebook **non vengono eseguiti** durante la build (`nb_execution_mode = "off"`): il sito mostra gli
 output salvati nel file. Per vederli nel sito, esegui il notebook (sullo Spark) e committalo con gli output.
 
+## Online (GitHub Pages)
+
+`.github/workflows/docs.yml` builda e pubblica il sito a ogni push su `main`.
+Va attivato una volta: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
+Con un repo privato serve un piano GitHub a pagamento, e il sito pubblicato è comunque
+**pubblico**: non metterci nulla che non pubblicheresti.
+
 ## Aggiungere contenuti
 
 - **Una nota**: un file `.md` in `notes/`; compare da sola nell'indice delle note.
